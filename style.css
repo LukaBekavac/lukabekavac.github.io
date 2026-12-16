@@ -529,6 +529,7 @@ footer {
 }
 
 footer a { color: var(--faint); }
+footer .privacy { flex: 1 1 100%; order: 3; font-size: 0.78rem; }
 footer a:hover { color: var(--accent); }
 
 #theme {
