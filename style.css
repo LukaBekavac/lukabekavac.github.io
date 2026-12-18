@@ -98,9 +98,10 @@ h1 a { color: inherit; }
 h1 a:hover { text-decoration: none; color: var(--accent); }
 
 .tagline {
-  margin: 0 0 0.7rem;
+  margin: 0 0 0.4rem;
   color: var(--muted);
-  font-size: 1.02rem;
+  font-size: 0.98rem;
+  font-style: italic;
   line-height: 1.45;
 }
 
@@ -514,6 +515,120 @@ p:last-child { margin-bottom: 0; }
   padding: 1px 2px;
 }
 
+/* ---------- profile header extras ---------- */
+
+.headline {
+  margin: 0 0 0.35rem;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.005em;
+}
+
+.affil {
+  margin: 0 0 0.7rem;
+  font-size: 0.86rem;
+  color: var(--faint);
+}
+
+/* ---------- findings strip ---------- */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.7rem;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.8rem 0.85rem;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  color: inherit;
+}
+
+.stat:hover { border-color: var(--accent); text-decoration: none; }
+
+.stat .num {
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.stat .lbl { font-size: 0.8rem; line-height: 1.4; color: var(--muted); }
+
+/* ---------- areas of expertise ---------- */
+
+.areas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.9rem 1.4rem;
+}
+
+.areas li { font-size: 0.93rem; line-height: 1.5; }
+.areas strong { display: block; font-weight: 600; margin-bottom: 0.1rem; }
+.areas span { color: var(--muted); font-size: 0.89rem; }
+.areas li.key strong { color: var(--accent); }
+
+/* ---------- selected work ---------- */
+
+.work { list-style: none; margin: 0; padding: 0; }
+
+.work > li {
+  position: relative;
+  padding: 0 0 1.6rem 2.6rem;
+  margin-bottom: 1.6rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.work > li:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: 0; }
+
+.work .wnum {
+  position: absolute;
+  left: 0;
+  top: 0.05rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.work h3 { font-size: 1.02rem; font-weight: 650; margin: 0 0 0.15rem; line-height: 1.35; }
+.work .wtags { font-size: 0.8rem; color: var(--faint); margin: 0 0 0.5rem; }
+.work p { font-size: 0.94rem; }
+.work .wvenue { font-size: 0.85rem; color: var(--muted); font-style: italic; margin: 0.45rem 0 0; }
+
+/* ---------- policy, skills ---------- */
+
+.pol, .skills { margin: 0.9rem 0 0; }
+
+.pol dt, .skills dt { font-weight: 600; font-size: 0.94rem; }
+.pol dd, .skills dd { margin: 0.05rem 0 0.75rem; color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
+
+.skills { display: grid; grid-template-columns: 7.5rem 1fr; gap: 0.15rem 1rem; }
+.skills dd { margin: 0 0 0.55rem; }
+
+h3.minor {
+  font-size: 0.775rem;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin: 1.4rem 0 0.65rem;
+}
+
+section > h3.minor:first-of-type { margin-top: 0; }
+
+.aside { margin-top: 1.1rem; font-size: 0.88rem; color: var(--muted); }
+
 /* ---------- footer ---------- */
 
 footer {
@@ -545,6 +660,12 @@ footer a:hover { color: var(--accent); }
 /* ---------- mobile ---------- */
 
 @media (max-width: 560px) {
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .areas { grid-template-columns: 1fr; }
+  .skills { grid-template-columns: 1fr; }
+  .skills dd { margin-bottom: 0.7rem; }
+  .work > li { padding-left: 0; }
+  .work .wnum { position: static; display: block; margin-bottom: 0.15rem; }
   .wrap { padding-top: 2.25rem; }
   header.id {
     flex-direction: column;
